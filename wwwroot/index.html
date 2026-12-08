@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate ERP V3.0 | نظام إدارة الأملاك والعقارات</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-box" class="toast-box"></div>
+
+  <!-- Login Screen -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">ERP V3.0</div>
+        <h1 data-i18n="appTitle">نظام إدارة الأملاك والعقارات المؤسسي</h1>
+        <p data-i18n="loginSubtitle">منصة موحدة للتشغيل العقاري، المحاسبة المزدوجة، ZATCA المرحلة الثانية، ومنصة إيجار</p>
+      </div>
+
+      <div class="lang-bar-center">
+        <button class="btn btn-outline btn-sm" onclick="toggleLanguage()">
+          🌐 <span id="login-lang-label">English (LTR)</span>
+        </button>
+      </div>
+
+      <div class="login-tabs">
+        <button id="tab-erp-login" class="tab-btn active" onclick="switchLoginMode('erp')" data-i18n="erpLogin">دخول الموظفين (ERP)</button>
+        <button id="tab-portal-login" class="tab-btn" onclick="switchLoginMode('portal')" data-i18n="portalLogin">البوابة الذاتية (ملاك / مستأجرين)</button>
+      </div>
+
+      <form id="login-form" onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label data-i18n="username">اسم المستخدم</label>
+          <input type="text" id="login-user" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="password">كلمة المرور</label>
+          <input type="password" id="login-pass" value="123456" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="signIn">تسجيل الدخول</button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-title" data-i18n="quickDemo">حسابات تجريبية جاهزة (اضغط للدخول الفوري — كلمة المرور 123456):</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-chip" onclick="quickLogin('admin','123456','erp')">🛡️ المدير العام (admin)</button>
+          <button type="button" class="demo-chip" onclick="quickLogin('accountant','123456','erp')">📊 المحاسب (accountant)</button>
+          <button type="button" class="demo-chip" onclick="quickLogin('operator','123456','erp')">⚙️ المشغل (operator)</button>
+          <button type="button" class="demo-chip" onclick="quickLogin('pm','123456','erp')">🏢 مدير عقار (pm)</button>
+          <button type="button" class="demo-chip portal" onclick="quickLogin('owner1','123456','portal')">👤 بوابة المالك (owner1)</button>
+          <button type="button" class="demo-chip portal" onclick="quickLogin('tenant1','123456','portal')">🏠 بوابة المستأجر (tenant1)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main ERP Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">RE</div>
+        <div>
+          <div class="logo-title" data-i18n="brandShort">أملاك ERP</div>
+          <div class="logo-sub">V3.0 Saudi Ready</div>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h2 id="page-title">لوحة التحكم</h2>
+          <span id="role-badge" class="badge badge-info">Admin</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="toggleLanguage()" title="تبديل اللغة">
+            🌐 <span id="topbar-lang-label">English</span>
+          </button>
+
+          <div class="alerts-dropdown-wrap" id="alerts-wrap">
+            <button class="btn btn-outline btn-sm bell-btn" onclick="toggleAlertsPanel()">
+              🔔 <span id="alerts-count" class="bell-badge">0</span>
+            </button>
+            <div id="alerts-panel" class="alerts-panel hidden">
+              <div class="alerts-panel-head">
+                <strong data-i18n="alertsTitle">التنبيهات المؤتمتة</strong>
+                <button class="btn btn-xs btn-primary" onclick="runAlertsCheck()" data-i18n="refreshAlerts">فحص الآن</button>
+              </div>
+              <div id="alerts-list" class="alerts-list"></div>
+            </div>
+          </div>
+
+          <div class="user-pill">
+            <span id="user-display-name">-</span>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="logout()" data-i18n="logout">خروج</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">-</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
